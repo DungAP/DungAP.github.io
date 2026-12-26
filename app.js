@@ -53,7 +53,7 @@ async function showPost(box) {
   if (!post) throw new Error('Không tìm thấy bài viết này.');
   const dir = isWriteup ? 'writeups' : 'posts';
   const body = await markdown(`${dir}/${encodeURIComponent(post.slug)}.md`);
-  document.title = `${post.title} | 0xBEE`;
+  document.title = `${post.title} | Hunter Bee`;
   const time = el('time', formatDate(post.date));
   time.dateTime = post.date;
   box.replaceChildren(el('h1', post.title), time, body);
