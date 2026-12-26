@@ -1,11 +1,11 @@
 // Favicon cho mọi trang (đường dẫn tương đối để chạy trên project site)
-(function () {
-  const favicon = document.createElement('link');
-  favicon.rel = 'icon';
-  favicon.type = 'image/png';
-  favicon.href = 'assets/beedrill.png';
-  document.head.appendChild(favicon);
-})();
+// (function () {
+//   const favicon = document.createElement('link');
+//   favicon.rel = 'icon';
+//   favicon.type = 'image/png';
+//   favicon.href = 'assets/beedrill.png';
+//   document.head.appendChild(favicon);
+// })();
 
 // Tạo phần tử và gán chữ bằng textContent để tránh XSS
 function el(tag, text, cls) {
