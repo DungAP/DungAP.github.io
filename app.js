@@ -14,12 +14,13 @@ async function load(url) {
 }
 
 async function showList(box) {
-  const posts = await (await load('posts.json')).json();
-  posts.sort((a, b) => b.date.localeCompare(a.date));
-  box.textContent = posts.length ? '' : 'Chưa có bài viết nào.';
-  for (const p of posts) {
+  const { list, type } = box.dataset;
+  const items = await (await load(list)).json();
+  items.sort((a, b) => b.date.localeCompare(a.date));
+  box.textContent = items.length ? '' : 'Chưa có bài nào.';
+  for (const p of items) {
     const card = el('a', '', 'card');
-    card.href = `post.html?slug=${encodeURIComponent(p.slug)}`;
+    card.href = `post.html?type=${type}&slug=${encodeURIComponent(p.slug)}`;
     const time = el('time', formatDate(p.date));
     time.dateTime = p.date;
     card.append(el('h2', p.title), time, el('p', p.excerpt));
@@ -27,23 +28,42 @@ async function showList(box) {
   }
 }
 
+// Render Markdown, thêm nút sao chép cho mỗi khối lệnh
+async function markdown(path) {
+  const body = el('div');
+  body.innerHTML = DOMPurify.sanitize(marked.parse(await (await load(path)).text()));
+  for (const pre of body.querySelectorAll('pre')) {
+    const code = pre.textContent;
+    const btn = el('button', 'Sao chép', 'copy');
+    btn.type = 'button';
+    btn.onclick = () => navigator.clipboard.writeText(code)
+      .then(() => { btn.textContent = 'Đã sao chép'; })
+      .catch(() => { btn.textContent = 'Không sao chép được'; });
+    pre.before(btn);
+  }
+  return body;
+}
+
 async function showPost(box) {
-  const slug = new URLSearchParams(location.search).get('slug');
-  const posts = await (await load('posts.json')).json();
+  const params = new URLSearchParams(location.search);
+  const isWriteup = params.get('type') === 'writeup';
+  const items = await (await load(isWriteup ? 'writeups.json' : 'posts.json')).json();
   // Chỉ mở bài có trong mục lục, chặn kiểu ?slug=../../
-  const post = posts.find(p => p.slug === slug);
+  const post = items.find(p => p.slug === params.get('slug'));
   if (!post) throw new Error('Không tìm thấy bài viết này.');
-  const md = await (await load(`posts/${encodeURIComponent(post.slug)}.md`)).text();
+  const dir = isWriteup ? 'writeups' : 'posts';
+  const body = await markdown(`${dir}/${encodeURIComponent(post.slug)}.md`);
   document.title = `${post.title} | 0xBEE`;
   const time = el('time', formatDate(post.date));
   time.dateTime = post.date;
-  const body = el('div');
-  body.innerHTML = DOMPurify.sanitize(marked.parse(md));
   box.replaceChildren(el('h1', post.title), time, body);
 }
 
-const list = document.getElementById('list');
-const box = list || document.getElementById('post');
-(list ? showList(box) : showPost(box)).catch(err => {
-  box.textContent = `Không tải được nội dung. ${err.message}`;
-});
+function run(box, task) {
+  task(box).catch(err => { box.textContent = `Không tải được nội dung. ${err.message}`; });
+}
+document.querySelectorAll('[data-list]').forEach(box => run(box, showList));
+document.querySelectorAll('[data-md]').forEach(box =>
+  run(box, async b => b.replaceChildren(await markdown(b.dataset.md))));
+const post = document.getElementById('post');
+if (post) run(post, showPost);
