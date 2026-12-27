@@ -50,3 +50,12 @@ th,td { border:1px solid #33334d; padding:6px 12px; }
 .top a[aria-current] { color:var(--bg); background:var(--cyan); font-weight:700; }
 .site h1 { text-shadow:0 0 8px var(--cyan),0 0 24px var(--pink); }
 .copy { display:block; margin:16px 0 -8px auto; cursor:pointer; font:inherit; font-size:.85rem; color:var(--pink); background:none; border:1px solid var(--pink); border-radius:8px; padding:2px 12px; }
+
+[hidden] { display:none !important; }
+.filters { margin:0 0 20px; display:grid; gap:10px; }
+.search { width:100%; font:inherit; color:var(--text); background:#151525; border:1px solid rgba(0,255,213,.35); border-radius:12px; padding:10px 14px; }
+.chips { display:flex; flex-wrap:wrap; gap:8px; }
+.chips button { font:inherit; font-size:.9rem; cursor:pointer; color:var(--text); background:#151525; border:1px solid rgba(255,0,200,.4); border-radius:999px; padding:4px 14px; }
+.chips button[aria-pressed="true"] { background:var(--pink); color:var(--bg); font-weight:700; }
+.badge { display:block; width:fit-content; margin-top:8px; padding:0 10px; font-size:.8rem; border:1px solid currentColor; border-radius:999px; color:var(--cyan); }
+.badge.easy { color:#5dff8a; } .badge.medium { color:#ffd23f; } .badge.hard { color:#ff6b6b; } .badge.insane { color:var(--pink); }

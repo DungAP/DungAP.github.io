@@ -1,14 +1,7 @@
-# Xin chào, mình là [Tên của bạn]
+# Alias: bihunt (Hunter Bee)
 
-Người học an ninh mạng tại [thành phố / trường / công ty].
-
-## Kỹ năng đang rèn
-- Linux, mạng máy tính
-- Bảo mật web
-
-## Chứng chỉ và mục tiêu
-- [Chứng chỉ đang học]
+Xin chào bạn, đây là blog cá nhân của tôi với bí danh như trên. Blog được xây dựng với mục đích ghi lại quá trình xây dựng kiến thức của tôi trên con đường học hỏi trong lĩnh vực này.
 
 ## Liên hệ
-- GitHub: [username](https://github.com/username)
-- Email: ban@example.com
+- GitHub: [bihunt](https://github.com/DungAP)
+- Email: dungap.cs23@gmail.com
