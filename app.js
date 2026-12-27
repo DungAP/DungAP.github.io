@@ -88,7 +88,7 @@ async function showList(box) {
   const bar = el('div', '', 'filters');
   bar.append(searchBox('Tìm kiếm…', q => { state.q = q; apply(); }));
   if (type === 'writeup') {
-    const platforms = [...new Set(['Hackthebox', 'Offsec', ...items.map(p => p.platform).filter(Boolean)])];
+    const platforms = [...new Set(['Hackthebox', 'Portswigger','Offsec', ...items.map(p => p.platform).filter(Boolean)])];
     const levels = chips(['Easy', 'Medium', 'Hard', 'Insane'], v => { state.level = v; apply(); });
     levels.hidden = true;
     bar.append(chips(platforms, v => {
