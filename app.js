@@ -2,8 +2,7 @@
 (function () {
   const favicon = document.createElement('link');
   favicon.rel = 'icon';
-  favicon.type = 'image/png';
-  favicon.href = '/assets/beedrill.png';
+  favicon.href = '/assets/bee.png';
   document.head.appendChild(favicon);
 })();
 
