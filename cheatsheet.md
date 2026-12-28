@@ -14,9 +14,13 @@ find / -perm -4000 -type f 2>/dev/null
 ss -tulnp
 ```
 
-### Windows: thông tin người dùng
+### Windows: Thông tin người dùng
 ```powershell
 whoami /all
+```
+### Windows: Tạo Server 
+```
+py -m http.server 8000 --bind 0.0.0.0
 ```
 ### Windows: Lợi dụng trình quản lý chứng chỉ số Certutil để tải file
 ```powershell
