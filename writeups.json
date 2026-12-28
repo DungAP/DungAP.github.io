@@ -8,10 +8,10 @@
     "difficulty": "medium"
   },
     {
-    "slug": "lab-file-an",
-    "title": "Lab: tìm file ẩn trên Linux",
-    "date": "2026-12-26",
-    "platform": "Portswigger",
-    "excerpt": "Bài mẫu về cách trình bày một writeup."
+    "slug": "lab-touch-easy",
+    "title": "Touch",
+    "date": "2026-12-28",
+    "platform": "Hackthebox",
+    "excerpt": "Week 2 - Season 12."
   }
 ]
