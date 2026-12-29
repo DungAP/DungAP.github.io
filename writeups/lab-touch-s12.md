@@ -8,6 +8,12 @@ Attacker: 10.10.15.30
 ```bash
 nmap -p- 10.129.229.230 --min-rate 10000
 ```
+| Cổng | Dịch vụ |
+|------|---------|
+| 135  | RPC     |
+| 3389 | RDP     |
+| 5985 | WinRM   |
+| 8443 | http    |
 
 ## Khai thác
 ```bash
