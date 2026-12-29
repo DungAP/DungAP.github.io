@@ -4,14 +4,38 @@
     "title": "Lab: tìm file ẩn trên Linux",
     "date": "2026-12-26",
     "platform": "Hackthebox",
-    "excerpt": "Bài mẫu về cách trình bày một writeup.",
-    "difficulty": "medium"
+    "excerpt": "Bài mẫu về cách trình bày một writeup."
   },
     {
-    "slug": "lab-touch-easy",
+    "slug": "lab-layover-s12",
+    "title": "Layover",
+    "date": "2026-12-28",
+    "platform": "Hackthebox",
+    "excerpt": "Week 1 - Season 12",
+    "difficulty": "Medium"
+  },
+    {
+    "slug": "lab-touch-s12",
     "title": "Touch",
     "date": "2026-12-28",
     "platform": "Hackthebox",
-    "excerpt": "Week 2 - Season 12."
+    "excerpt": "Week 2 - Season 12",
+    "difficulty": "Easy"
+  },
+    {
+    "slug": "lab-stream-s12",
+    "title": "Stream",
+    "date": "2026-12-28",
+    "platform": "Hackthebox",
+    "excerpt": "Week 3 - Season 12",
+    "difficulty": "Medium"
+  },
+    {
+    "slug": "lab-autopilot-s12",
+    "title": "Autopilot",
+    "date": "2026-12-28",
+    "platform": "Hackthebox",
+    "excerpt": "Week 4 - Season 12",
+    "difficulty": "Insane"
   }
 ]
