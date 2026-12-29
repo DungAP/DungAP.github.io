@@ -1,11 +1,4 @@
 [
-  {
-    "slug": "lab-file-an",
-    "title": "Lab: tìm file ẩn trên Linux",
-    "date": "2026-12-26",
-    "platform": "Hackthebox",
-    "excerpt": "Bài mẫu về cách trình bày một writeup."
-  },
     {
     "slug": "lab-layover-s12",
     "title": "Layover",
@@ -36,6 +29,46 @@
     "date": "2026-12-28",
     "platform": "Hackthebox",
     "excerpt": "Week 4 - Season 12",
+    "difficulty": "Insane"
+  },
+    {
+    "slug": "lab-dutybound-s12",
+    "title": "DutyBound",
+    "date": "2026-12-28",
+    "platform": "Hackthebox",
+    "excerpt": "Week 5 - Season 12",
+    "difficulty": "Medium"
+  },
+    {
+    "slug": "lab-takeoff-s12",
+    "title": "Takeoff",
+    "date": "2026-12-28",
+    "platform": "Hackthebox",
+    "excerpt": "Week 6 - Season 12",
+    "difficulty": "Medium"
+  },
+    {
+    "slug": "lab-unclaimed-s12",
+    "title": "Unclaimed",
+    "date": "2026-12-28",
+    "platform": "Hackthebox",
+    "excerpt": "Week 7 - Season 12",
+    "difficulty": "Medium"
+  },
+    {
+    "slug": "lab-redeye-s12",
+    "title": "Redeye",
+    "date": "2026-12-28",
+    "platform": "Hackthebox",
+    "excerpt": "Week 8 - Season 12",
+    "difficulty": "Hard"
+  },
+    {
+    "slug": "lab-handler-s12",
+    "title": "Handler",
+    "date": "2026-12-28",
+    "platform": "Hackthebox",
+    "excerpt": "Week 9 - Season 12",
     "difficulty": "Insane"
   }
 ]
