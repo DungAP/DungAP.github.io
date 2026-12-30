@@ -1,7 +1,9 @@
 ## Thông tin ban đầu
 
 Victim: 10.129.229.230 <br>
-Attacker: 10.10.15.30
+Attacker: 10.10.15.30  <br>
+
+Gợi ý từ HTB: Jenny Crawford / KS7X2M (thông tin từ máy Layover)
 
 ## Recon
 Đầu tiên vẫn cứ quét tất cả các cổng. Sau khi biết được những cổng nào đang mở, quét chi tiết những cổng đó để xác định phiên bản.
@@ -35,6 +37,21 @@ Kết quả chạy `ffuf` cho tôi thấy một endpoint quan trọng là `/api/
 ```
 {"device":"Nexion DeviceHub DH-100","serial":"NX-DH-2024-B7042","firmware":"1.4.2","status":"online","uptime":40444}
 ```
+Tiếp tục khai thác thông tin trong DevTool (F12) tôi thấy trong thẻ `<div>` của Forgot your password có đoạn thông tin như sau:
+```
+<div class="login-hint" title="The default password is the device serial number included in your DeviceHub packaging.">Forgot your password?</div>
+```
+Như vậy có nghĩa là số serial mới tìm được từ API chính là mật khẩu để đăng nhập. Sau khi đăng nhập sẽ được màn hình như bên dưới, và tôi tìm thấy Username-Password, rất có thể đây chính là thông tin đăng nhập cho WinRM và RDP, tôi sử dụng cho RDP trước vì nó cả giao diện sử dụng, không chỉ có mỗi dòng lệnh như WinRM.
+
+<img src="/assets/img/writeups/lab-touch/1.png">
+
+```
+xfreerdp /v:10.129.229.230 /u:KioskUser /p:'K!0sk2026#'
+```
+Đăng nhập vào RDP thành công, tôi thấy hiện ra giao diện của nền tảng check-in vé máy bay gặp từ bài Layover (Week 1 - Season 12). Tôi tiếp tục ấn Scan và chọn ngôn ngữ (Enlish). Sau đó, nền tảng yêu cầu tôi nhập thông tin vé của tôi, giờ đã đến lúc tôi sử dụng thông tin gợi ý từ ban đầu và nó thành công.
+
+<img src="/assets/img/writeups/lab-touch/2.png">
+
 ## Khai thác
 ```bash
 cat .secret/flag.txt
