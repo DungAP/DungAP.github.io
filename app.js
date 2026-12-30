@@ -167,6 +167,62 @@ async function markdown(path) {
   return body;
 }
 
+// Mục lục bên trái: đánh dấu mục đang đọc, mục đã qua và % tiến độ
+function buildToc(article) {
+  const heads = [...article.querySelectorAll('h2, h3')];
+  if (!heads.length) return;
+  const toc = el('details', '', 'toc');
+  const wide = matchMedia('(min-width: 1160px)');
+  toc.open = wide.matches;
+  const percent = el('span');
+  // const summary = el('summary', 'Mục lục · ');
+  const summary = el('summary');
+  // summary.append(percent);
+  const bar = el('progress');
+  bar.max = 100;
+  bar.setAttribute('aria-label', 'Tiến độ đọc');
+  const links = heads.map((h, i) => {
+    h.id = `muc-${i + 1}`;
+    const a = el('a', h.textContent, h.tagName === 'H3' ? 'sub' : '');
+    a.href = `#${h.id}`;
+    a.onclick = () => { if (!wide.matches) toc.open = false; };
+    return a;
+  });
+  const menu = el('nav');
+  menu.setAttribute('aria-label', 'Mục lục');
+  menu.append(...links);
+  // toc.append(summary, bar, menu);
+  toc.append(summary, menu);
+
+  const layout = el('div', '', 'reader');
+  article.before(layout);
+  const column = el('div', '', 'toc-col');
+  column.append(toc);
+  layout.append(column, article);
+
+  const update = () => {
+    const rect = article.getBoundingClientRect();
+    const total = rect.height - innerHeight;
+    const done = total > 0 ? Math.min(1, Math.max(0, -rect.top / total)) : 1;
+    // bar.value = Math.round(done * 100);
+    // percent.textContent = `${bar.value}%`;
+    let current = 0;
+    heads.forEach((h, i) => { if (h.getBoundingClientRect().top <= 140) current = i; });
+    if (total > 0 && done === 1) current = heads.length - 1;
+    links.forEach((a, i) => {
+      a.classList.toggle('done', i < current);
+      if (i === current) a.setAttribute('aria-current', 'location');
+      else a.removeAttribute('aria-current');
+    });
+  };
+  addEventListener('scroll', update, { passive: true });
+  addEventListener('resize', update);
+  new ResizeObserver(update).observe(article); // ảnh tải xong làm đổi chiều cao
+  update();
+  // Mở link có sẵn #muc-n thì cuộn tới đúng chỗ
+  if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
+}
+
 async function showPost(box) {
   const params = new URLSearchParams(location.search);
   const isWriteup = params.get('type') === 'writeup';
@@ -180,6 +236,7 @@ async function showPost(box) {
   const time = el('time', formatDate(post.date));
   time.dateTime = post.date;
   box.replaceChildren(el('h1', post.title), time, body);
+  buildToc(box);
 }
 
 function run(box, task) {
